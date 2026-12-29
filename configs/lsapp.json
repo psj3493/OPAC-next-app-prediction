@@ -1,0 +1,81 @@
+{
+ "dataset": "LSApp",
+ "backbones": {
+  "GRU": {"length": 20, "size": 128},
+  "LSTM": {"length": 20, "size": 64},
+  "Transformer": {"length": 20, "size": 2},
+  "AppUsage2Vec": {"length": 5, "size": 128},
+  "AttenTransformer": {"length": 20, "size": 128, "variant": "G"},
+  "Mamba": {"length": 20, "size": 1}
+ },
+ "seeds": [1, 2, 3],
+ "opac": {"window": null, "n_similar": 20, "n_candidates": 20, "l2": 5e-05},
+ "corrections": {
+  "GRU": {
+   "kNN-LM": {"k": 64, "temperature": 0.3, "share": 0.35},
+   "Adaptive kNN-MT": {"k": 32, "temperature": 0.3, "epochs": 11},
+   "Robust kNN-MT": {"k": 32, "temperature": 0.003, "epochs": 45},
+   "RELAY": {"optimizer": "official", "lr": 0.0001, "epochs": 33},
+   "ReAd": {"k": 20, "loss_weight": 2.0, "kept": 1, "lr": 0.001, "epochs": 12, "fit_on": "P"}
+  },
+  "LSTM": {
+   "kNN-LM": {"k": 64, "temperature": 0.3, "share": 0.35},
+   "Adaptive kNN-MT": {"k": 32, "temperature": 0.3, "epochs": 11},
+   "Robust kNN-MT": {"k": 32, "temperature": 0.003, "epochs": 50},
+   "RELAY": {"optimizer": "official", "lr": 0.0001, "epochs": 34},
+   "ReAd": {"k": 15, "loss_weight": 0.5, "kept": 8, "lr": 0.001, "epochs": 14, "fit_on": "P"}
+  },
+  "Transformer": {
+   "kNN-LM": {"k": 256, "temperature": 0.3, "share": 0.3},
+   "Adaptive kNN-MT": {"k": 32, "temperature": 1.0, "epochs": 13},
+   "Robust kNN-MT": {"k": 32, "temperature": 0.3, "epochs": 50},
+   "RELAY": {"optimizer": "adam", "lr": 3e-05, "epochs": 19},
+   "ReAd": {"k": 20, "loss_weight": 0.5, "kept": 8, "lr": 0.001, "epochs": 25, "fit_on": "P"}
+  },
+  "AppUsage2Vec": {
+   "kNN-LM": {"k": 64, "temperature": 0.3, "share": 0.3},
+   "Adaptive kNN-MT": {"k": 32, "temperature": 1.0, "epochs": 15},
+   "Robust kNN-MT": {"k": 32, "temperature": 0.1, "epochs": 27},
+   "RELAY": {"optimizer": "official", "lr": 0.0001, "epochs": 32},
+   "ReAd": {"k": 20, "loss_weight": 0.0, "kept": 1, "lr": 0.0001, "epochs": 20, "fit_on": "P"}
+  },
+  "AttenTransformer": {
+   "kNN-LM": {"k": 64, "temperature": 0.3, "share": 0.35},
+   "Adaptive kNN-MT": {"k": 32, "temperature": 0.3, "epochs": 47},
+   "Robust kNN-MT": {"k": 32, "temperature": 0.01, "epochs": 39},
+   "RELAY": {"optimizer": "adam", "lr": 0.0001, "epochs": 26},
+   "ReAd": {"k": 10, "loss_weight": 0.0, "kept": 1, "lr": 0.0001, "epochs": 7, "fit_on": "P"}
+  },
+  "Mamba": {
+   "kNN-LM": {"k": 256, "temperature": 0.3, "share": 0.3},
+   "Adaptive kNN-MT": {"k": 32, "temperature": 1.0, "epochs": 3},
+   "Robust kNN-MT": {"k": 32, "temperature": 0.003, "epochs": 45},
+   "RELAY": {"optimizer": "adam", "lr": 0.0003, "epochs": 12},
+   "ReAd": {"k": 20, "loss_weight": 2.0, "kept": 8, "lr": 0.001, "epochs": 30, "fit_on": "P"}
+  }
+ },
+ "finetuning": {
+  "all": {
+   "GRU": {"lr": 0.001, "before": 3, "every": 10},
+   "LSTM": {"lr": 0.001, "before": 3, "every": 10},
+   "Transformer": {"lr": 0.001, "before": 3, "every": 10},
+   "AppUsage2Vec": {"lr": 0.0003, "before": 3, "every": 10},
+   "AttenTransformer": {"lr": 0.0003, "before": 3, "every": 10},
+   "Mamba": {"lr": 0.001, "before": 3, "every": 10}
+  },
+  "last": {
+   "GRU": {"lr": 0.003, "before": 3, "every": 10},
+   "LSTM": {"lr": 0.01, "before": 3, "every": 10},
+   "Transformer": {"lr": 0.003, "before": 3, "every": 10},
+   "AppUsage2Vec": {"lr": 0.003, "before": 3, "every": 10},
+   "AttenTransformer": {"lr": 0.003, "before": 3, "every": 10},
+   "Mamba": {"lr": 0.003, "before": 3, "every": 10}
+  }
+ },
+ "predictors": {
+  "APPM": {"max_context": 3, "top_k": 5, "accuracy_level": 0, "half_life": 100, "smoothing": 1, "escape": -1.0},
+  "HiNextApp": {"mode": 0, "train_days": 0, "day_decay": 1.5, "smoothing": 1.0, "exponent": 0.5, "escape": -1.0},
+  "SeqMF": {"dim": 128, "regularization": 0.0001, "unused_weight": 0.01, "count_exponent": 0.5, "lr": 0.001, "iterations": 50, "history": 20, "recent": 5, "temperature": 1.0, "escape": -1.0},
+  "STAP": {"context": 1024, "batch_tokens": 262144}
+ }
+}
